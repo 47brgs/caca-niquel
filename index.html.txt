@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Caça-Níquel da Borges</title>
+
+<style>
+body{
+    font-family: Arial;
+    text-align: center;
+    background: linear-gradient(135deg,#141e30,#243b55);
+    color: white;
+}
+
+.slot{
+    font-size: 60px;
+    margin: 20px;
+}
+
+button{
+    padding: 10px 25px;
+    font-size: 18px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover{
+    background: gold;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎰 Caça-Níquel</h1>
+
+<h3>Escolha seu símbolo:</h3>
+
+<select id="aposta">
+    <option value="*">*</option>
+    <option value="-">-</option>
+    <option value="x">x</option>
+</select>
+
+<br><br>
+
+<div class="slot" id="resultado">? ? ?</div>
+
+<button onclick="jogar()">Jogar</button>
+
+<h2 id="mensagem"></h2>
+<h3>Pontos: <span id="pontos">0</span></h3>
+
+<script>
+let simbolos = ["*", "-", "x"];
+let pontos = 0;
+
+function jogar(){
+    let aposta = document.getElementById("aposta").value;
+
+    let r1 = simbolos[Math.floor(Math.random()*3)];
+    let r2 = simbolos[Math.floor(Math.random()*3)];
+    let r3 = simbolos[Math.floor(Math.random()*3)];
+
+    document.getElementById("resultado").innerText =
+        r1 + " " + r2 + " " + r3;
+
+    if(r1 === aposta && r2 === aposta && r3 === aposta){
+        pontos += 10;
+        document.getElementById("mensagem").innerText = "Você venceu! 🎉";
+    }else{
+        pontos -= 5;
+        document.getElementById("mensagem").innerText = "Você perdeu 😢";
+    }
+
+    document.getElementById("pontos").innerText = pontos;
+}
+</script>
+
+</body>
+</html>
